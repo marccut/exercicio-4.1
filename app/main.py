@@ -36,3 +36,20 @@ async def criar(tarefa: TarefaIn):
     _tarefas[_proximo_id] = nova
     _proximo_id += 1
     return nova
+
+
+def _buscar(tarefa_id: int) -> dict:
+    """Devolve a tarefa ou responde 404."""
+    if tarefa_id not in _tarefas:
+        raise HTTPException(status_code=404, detail="tarefa não encontrada")
+    return _tarefas[tarefa_id]
+
+
+@app.get("/tarefas")
+async def listar():
+    return list(_tarefas.values())
+
+
+@app.get("/tarefas/{tarefa_id}")
+async def obter(tarefa_id: int):
+    return _buscar(tarefa_id)
